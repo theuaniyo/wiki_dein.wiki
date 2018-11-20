@@ -13,3 +13,10 @@ Si nos aparece este error o nos muestra en la consola algo referido al observabl
 `npm install --save rxjs-compat`
 
 Al instalar este paquete ya no tendremos más este problema ya que suele ocurrir bastante este error.
+Cuando usemos el modulo HttpModule, puede que genere algún fallo la librería map. Así que, habrá que importarla de la siguiente manera:
+
+`import{map} from ‘rxjs/operators’;`
+
+Y se usará de la siguiente manera:
+
+`.pipe(map(res=>res.json()));`
