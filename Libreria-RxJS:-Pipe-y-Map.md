@@ -45,7 +45,6 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
         map(
 
           (cars: Car[]): Link[] => 
-
             cars.map(this.getLinkFromCar)
         )
       );
