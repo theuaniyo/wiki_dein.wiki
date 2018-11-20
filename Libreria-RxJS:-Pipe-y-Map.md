@@ -27,5 +27,8 @@ Y se usará de la siguiente manera:
 
 Los datos devueltos raramente vienen en el formato preciso para usar en la vista. Recordemos que HttpClient no devuelve los datos tal cual sino un stream de estados de dichos datos. La manipulación será sobre el stream, no directamente sobre los datos. 
 
-Aquí es donde aparece el método 
+Aquí es donde aparece el método Pipe. Este método contiene una serie de operadores predefinidos que manipulan los estados observados.
+El operador más utilizado, este operador recibe una función callBack que será invocada ante cada dato recibido. Esta función tienen que retornar un valor para sustituir al actual.
+
+
 
