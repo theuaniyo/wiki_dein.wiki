@@ -1,3 +1,4 @@
+## Libreria RxJS
 La librería RxJS proporciona una implementación del tipo Observable. Esta biblioteca, proporciona funciones de utilidad para crear y trabajar con observables. Esta funciones se pueden usar para:
 - Asignar valores a diferentes tipos.
 - Filtrando flijos.
@@ -22,24 +23,5 @@ Y se usará de la siguiente manera:
 
 `.pipe(map(res=>res.json()));`
 
-En una llamada al servicio obtemos como resultado un Observable.
 
-`
-import { Injectable } from '@angular/core';
 
-import { Headers, Http, Response } from '@angular/http';
-
-import {map} from 'rxjs/operators';
-
-constructor(private http: Http) { }
-
- getPresupuesto(id$: string) {
-
-    const url = ${this.preURL}/${id$}.json;
-
-    return this.http.get(url)
-
-      .pipe(map(res => res.json()));
-
-  }
-`
