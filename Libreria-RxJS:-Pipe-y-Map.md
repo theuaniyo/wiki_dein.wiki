@@ -37,7 +37,6 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
 `public ngOnInit() {
 
     this.carLinks$ = 
-
       this.cars.getCars$()
       .pipe(
         map(
