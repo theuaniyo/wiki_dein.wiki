@@ -90,11 +90,11 @@ Promise.all([promise1, promise2, promise3])
 El método `Promise.race()` acepta un array (o cualquier otro iterable) y devuelve una promesa que finaliza correctamente o falla cuando cualquiera de las promesas que la componen finalizan o fallan.
 
 ```typescript
-var promise1 = new Promise(function(resolve, reject) {
+let promise1 = new Promise(function(resolve, reject) {
     setTimeout(resolve, 500, 'one');
 });
 
-var promise2 = new Promise(function(resolve, reject) {
+let promise2 = new Promise(function(resolve, reject) {
     setTimeout(resolve, 100, 'two');
 });
 
