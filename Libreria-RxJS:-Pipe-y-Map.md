@@ -40,5 +40,5 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
 
     `return this.http.get(url)`
 
-      `.pipe(map(res => res.json()));
-  }`
+      `.pipe(map(res => res.json()));`
+  `}`
