@@ -54,7 +54,7 @@ miPromesa
 ```
 
 ## Otros métodos importantes
-A continuación se explica dos métodos que usados de la forma correcta son muy potentes.
+A continuación se explican dos métodos que usados de la forma correcta son muy potentes.
 
 ### Promise.all()
 *Ejemplo de caso de uso:*
