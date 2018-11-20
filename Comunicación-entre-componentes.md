@@ -1,19 +1,59 @@
-# EN PROCESO
+# APRENDE LA COMUNICACIÓN ENTRE COMPONENTES EN ANGULAR 6
 
-Hay 3 formas de comunicarse entre componentes:
+### Envío del padre al hijo
 
-1. Por referencia.
+1. En **app.component.html** añadimos el selector del componente padre.
 
-Se utiliza cuando los componentes son independientes.
-Por ejemplo un desplegable y el botón para desplegar. 
-Normalmente no puede existir el uno sin el otro.
+   `<app-padre></app-padre>`
+2. En **padre.componente.html** añadimos el selector del componente hijo y conectamos las variables.
 
-Creamos un componente para abrir y cerrar la barra lateral
-(side-bar-toggle) que tendrá la barra lateral como un input,
-y al hacer clic en el botón abriremos o cerraremos el componente
-side-bar.
+<h2>Componente Padre</h2>
+<app-hijo [informacion]="myInfo"></app-hijo>
 
-`app.component.html`
+3. En **padre.component.ts** declaro la variable myinfo.
+ `public myInfo:string="Información extra";`
 
-`<app-side-bar-toggle [sideBar]="sideBar"></app-side-bar-toggle>`
-`<app-side-bar #sideBar></app-side-bar>`
+4. En **hijo.component.ts** declaro la variable informacion con el decorador input
+  `@Input() informacion:string;`
+
+5. En **hijo.component.html** escribo la variable informacion
+   `<p>{{informacion}}</p>`
+
+El resultado es:
+
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/bBXQaV/Captura1.png" alt="Captura1" border="0"></a>
+
+
+### Envío del hijo al padre
+
+1. En hijo.component.ts escribo el decorador output, creamos un EventEmitter y declaramos una variable de tipo string
+
+ ` @Output() myInfo=new EventEmitter;`
+  `public datos:string;`
+2. En el mismo fichero creamos el metodo pasarinfo que manda un mensaje al padre
+
+`pasarInfo(event){`
+    `console.log('desde el hijo')`
+    `this.myInfo.emit({datos:"mensaje al padre"});`
+`}`
+
+3. En padre.component.ts creo el metodo muestrameLaInfo para que muestre por consola el mensaje recibido del hijo
+
+` muestrameLaInfo(event){`
+    `console.log(event.datos);`
+ `}`
+
+4. En hijo.component.html creo un boton que llama al metodo pasar info
+
+`<button type="button" class="btn btn-success" (click)="pasarInfo($event)">Enviar info</button>`
+
+5. En padre.component.html añado la propiedad myinfo junto al evento muestramelainfo
+
+`<app-hijo [informacion]="myInfo" (myInfo)="muestrameLaInfo($event)"></app-hijo> `
+
+Resultado:
+
+<a href="https://ibb.co/ibu7NA"><img src="https://preview.ibb.co/dDYOvV/Captura3.png" alt="Captura3" border="0"></a>
+
+
+
