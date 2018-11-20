@@ -24,7 +24,8 @@ Y se usará de la siguiente manera:
 
 En una llamada al servicio obtemos como resultado un Observable.
 
-`import { Injectable } from '@angular/core';
+`
+import { Injectable } from '@angular/core';
 
 import { Headers, Http, Response } from '@angular/http';
 
@@ -40,4 +41,5 @@ constructor(private http: Http) { }
 
       .pipe(map(res => res.json()));
 
-  }`
+  }
+`
