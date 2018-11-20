@@ -7,8 +7,8 @@
    `<app-padre></app-padre>`
 2. En **padre.componente.html** añadimos el selector del componente hijo y conectamos las variables.
 
-<h2>Componente Padre</h2>
-<app-hijo [informacion]="myInfo"></app-hijo>
+`<h2>Componente Padre</h2>`
+`<app-hijo [informacion]="myInfo"></app-hijo>`
 
 3. En **padre.component.ts** declaro la variable myinfo.
  `public myInfo:string="Información extra";`
