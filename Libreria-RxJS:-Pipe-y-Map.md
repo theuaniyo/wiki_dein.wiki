@@ -33,4 +33,14 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
 `import { Observable } from 'rxjs';`
 
 `import { map } from 'rxjs/operators';`
+` public ngOnInit() {
+    this.carLinks$ = 
+      this.cars.getCars$()
+      .pipe(
+        map(
+          (cars: Car[]): Link[] => 
+            cars.map(this.getLinkFromCar)
+        )
+      );
+  }`
 
