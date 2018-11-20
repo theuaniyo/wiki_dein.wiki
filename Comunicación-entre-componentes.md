@@ -8,20 +8,20 @@
 
 2. En **padre.componente.html** añadimos el selector del componente hijo y conectamos las variables.
 
-  `<h2>Componente Padre</h2>`
-  `<app-hijo [informacion]="myInfo"></app-hijo>`
+   `<h2>Componente Padre</h2>`
+   `<app-hijo [informacion]="myInfo"></app-hijo>`
 
 3. En **padre.component.ts** declaro la variable myinfo.
 
-  `public myInfo:string="Información extra";`
+   `public myInfo:string="Información extra";`
 
 4. En **hijo.component.ts** declaro la variable informacion con el decorador input
 
-  `@Input() informacion:string;`
+   `@Input() informacion:string;`
 
 5. En **hijo.component.html** escribo la variable informacion
 
-  `<p>{{informacion}}</p>`
+   `<p>{{informacion}}</p>`
 
 El resultado es:
 
@@ -32,28 +32,28 @@ El resultado es:
 
 1. En hijo.component.ts escribo el decorador output, creamos un EventEmitter y declaramos una variable de tipo string
 
-  ` @Output() myInfo=new EventEmitter;`
-  `public datos:string;`
+   ` @Output() myInfo=new EventEmitter;`
+   `public datos:string;`
 2. En el mismo fichero creamos el metodo pasarinfo que manda un mensaje al padre
 
-  `pasarInfo(event){`
-       `console.log('desde el hijo')`
-       `this.myInfo.emit({datos:"mensaje al padre"});`
-  `}`
+   `pasarInfo(event){`
+        `console.log('desde el hijo')`
+        `this.myInfo.emit({datos:"mensaje al padre"});`
+   `}`
 
 3. En padre.component.ts creo el metodo muestrameLaInfo para que muestre por consola el mensaje recibido del hijo
 
-   ` muestrameLaInfo(event){`
-     `console.log(event.datos);`
-   `}`
+    ` muestrameLaInfo(event){`
+      `console.log(event.datos);`
+    `}`
 
 4. En hijo.component.html creo un boton que llama al metodo pasar info
 
-   `<button type="button" class="btn btn-success" (click)="pasarInfo($event)">Enviar info</button>`
+    `<button type="button" class="btn btn-success" (click)="pasarInfo($event)">Enviar info</button>`
 
 5. En padre.component.html añado la propiedad myinfo junto al evento muestramelainfo
 
-   `<app-hijo [informacion]="myInfo" (myInfo)="muestrameLaInfo($event)"></app-hijo> `
+    `<app-hijo [informacion]="myInfo" (myInfo)="muestrameLaInfo($event)"></app-hijo> `
 
 Resultado:
 
