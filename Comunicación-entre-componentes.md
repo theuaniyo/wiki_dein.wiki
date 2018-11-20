@@ -21,7 +21,7 @@
 
 5. En **hijo.component.html** escribo la variable informacion
 
-   `<p>{{informacion}}</p>`
+  `<p>{{informacion}}</p>`
 
 El resultado es:
 
@@ -36,10 +36,10 @@ El resultado es:
   `public datos:string;`
 2. En el mismo fichero creamos el metodo pasarinfo que manda un mensaje al padre
 
-   `pasarInfo(event){`
+  `pasarInfo(event){`
        `console.log('desde el hijo')`
        `this.myInfo.emit({datos:"mensaje al padre"});`
-   `}`
+  `}`
 
 3. En padre.component.ts creo el metodo muestrameLaInfo para que muestre por consola el mensaje recibido del hijo
 
@@ -49,11 +49,11 @@ El resultado es:
 
 4. En hijo.component.html creo un boton que llama al metodo pasar info
 
-`<button type="button" class="btn btn-success" (click)="pasarInfo($event)">Enviar info</button>`
+   `<button type="button" class="btn btn-success" (click)="pasarInfo($event)">Enviar info</button>`
 
 5. En padre.component.html añado la propiedad myinfo junto al evento muestramelainfo
 
-`<app-hijo [informacion]="myInfo" (myInfo)="muestrameLaInfo($event)"></app-hijo> `
+   `<app-hijo [informacion]="myInfo" (myInfo)="muestrameLaInfo($event)"></app-hijo> `
 
 Resultado:
 
