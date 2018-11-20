@@ -23,5 +23,9 @@ Y se usará de la siguiente manera:
 
 `.pipe(map(res=>res.json()));`
 
+## Pipe y Map
 
+Los datos devueltos raramente vienen en el formato preciso para usar en la vista. Recordemos que HttpClient no devuelve los datos tal cual sino un stream de estados de dichos datos. La manipulación será sobre el stream, no directamente sobre los datos. 
+
+Aquí es donde aparece el método 
 
