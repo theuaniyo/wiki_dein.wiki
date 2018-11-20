@@ -1,0 +1,9 @@
+La librería RxJS proporciona una implementación del tipo Observable. Esta biblioteca, proporciona funciones de utilidad para crear y trabajar con observables. Esta funciones se pueden usar para:
+- Asignar valores a diferentes tipos.
+- Filtrando flijos.
+- Componer múltiples transmisiones.
+Cuando utilizamos el objeto observable y los importamos:
+`import {Observable} from ‘rxjs/Observable’;`
+Puede que tengamos un error a la hora de hacer peticiones, incluso no nos podemos dar cuenta ya que este error solo aparecerá en la consola. Este error indica que nos falta la librería rxjs-compact.
+Si nos aparece este error o nos muestra en la consola algo referido al observable tendremos que  utilizar el siguiente comando:
+`npm install --save rxjs-compat`
