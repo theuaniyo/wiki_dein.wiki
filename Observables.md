@@ -110,3 +110,189 @@ Podemos usar el constructor de Observable para crear un flujo de datos de cualqu
     // 3
     // Secuencia finalizada`
 
+También se puede crear observables que publiquen eventos:
+
+`    function fromEvent(target, eventName) {
+      return new Observable((observer) => {
+        const handler = (e) => observer.next(e);
+     
+        // Añade un manejador a la variable target target
+        target.addEventListener(eventName, handler);
+     
+        return () => {
+          // Quita el manejador de la variable target
+          target.removeEventListener(eventName, handler);
+        };
+      });
+    }`
+
+Ahora se puede usar esta función para crear un observable que publique eventos cuando se pulsen teclas:
+
+`const ESC_KEY = 27;
+const nameInput = document.getElementById('name') as HTMLInputElement;
+
+const subscription = fromEvent(nameInput, 'keydown')
+  .subscribe((e: KeyboardEvent) => {
+    if (e.keyCode === ESC_KEY) {
+      nameInput.value = '';
+    }
+  });`
+
+# Multicasting
+
+Normalmente, un observable crea una ejecución nueva e independiente por cada observador suscrito. Cuando esto pasa, el observable crea un evento manejador que envía valores al observador. Cuando un segundo observador se suscribe, el observable crea un evento nuevo que le envía valores al segundo observador en una línea de ejecución distinta.
+
+En ocasiones, en lugar de comenzar una ejecución independiente por cada suscriptor, es necesario que cada suscripción tome los mismos valores.
+El multicasting sirve para transmitir a una lista de suscriptores en una misma ejecución. Con un observable de este tipo, no es necesario registrar mútiples listeners, sino reutilizar el primero y enviar los valores a cada suscriptor.
+
+Cuando se crea un observable, se debe determinar como se quiere usar el observable y si se quiere usar el multicasting para transmitir sus valores o no. Ejemplo:
+
+    `function sequenceSubscriber(observer) {
+      const seq = [1, 2, 3];
+      let timeoutId;
+     
+      // Recorrerá un array de números, devolviendo un valor
+      // por segundo hasta que llegue al final del array.
+      function doSequence(arr, idx) {
+        timeoutId = setTimeout(() => {
+          observer.next(arr[idx]);
+          if (idx === arr.length - 1) {
+            observer.complete();
+          } else {
+            doSequence(arr, ++idx);
+          }
+        }, 1000);
+      }
+     
+      doSequence(seq, 0);
+     
+      // Unsubscribe debería limpiar el timeout para parar la ejecución.
+      return {unsubscribe() {
+        clearTimeout(timeoutId);
+      }};
+    }
+     
+    // Crea un nuevo observable que devuelve la secuencia anterior
+    const sequence = new Observable(sequenceSubscriber);
+     
+    sequence.subscribe({
+      next(num) { console.log(num); },
+      complete() { console.log('Finished sequence'); }
+    });
+     
+    // Salida de la consola:
+    // (al segundo): 1
+    // (a los 2 segundos): 2
+    // (a los 3 segundos): 3
+    // (a los 3 segundos): Finished sequence`
+
+Ten en cuenta que si te suscribes dos veces habrá dos flujos distintos, cada uno emitiendo valores cada segundo.
+
+    `// Subscribe inicia el reloj, y emite después de un segundo
+    sequence.subscribe({
+      next(num) { console.log('1a suscripción: ' + num); },
+      complete() { console.log('1a suscripción finalizada.'); }
+    });
+     
+    // Después de medio segundo, se sucribe otra vez.
+    setTimeout(() => {
+      sequence.subscribe({
+        next(num) { console.log('2a suscripción: ' + num); },
+        complete() { console.log('2a suscripción finalizada.'); }
+      });
+    }, 500);
+     
+    // Logs:
+    // (al segundo 1): 1a suscripción: 1
+    // (al segundo 1.5): 2a suscripción: 1
+    // (al segundo 2): 1a suscripción: 2
+    // (al segundo 2.5): 2a suscripción: 2
+    // (al segundo 3): 1a suscripción: 3
+    // (al segundo 3): 1a suscripción finalizada
+    // (al segundo 3.5): 2a suscripción: 3
+    // (al segundo 3.5): 2a suscripción finalizada`
+
+Cambiar el observable para que haga multicasting sería de esta manera:
+
+`    function multicastSequenceSubscriber() {
+      const seq = [1, 2, 3];
+      // Controla a cada observador (uno por cada suscripción activa)
+      const observers = [];
+      // Un sólo timeoutId porque sólo habrá un conjunto de valores generado.
+      let timeoutId;
+     
+      // Devuelve la función suscriptora (comienza cuando la función
+      // subscribe() es llamada).
+      return (observer) => {
+        observers.push(observer);
+        // Cuando es la primera suscripción, comienza la secuencia
+        if (observers.length === 1) {
+          timeoutId = doSequence({
+            next(val) {
+              // Itera por los observadores y notifica a todas las suscripciones
+              observers.forEach(obs => obs.next(val));
+            },
+            complete() {
+              // Notifica todas las respuestas completadas
+              observers.slice(0).forEach(obs => obs.complete());
+            }
+          }, seq, 0);
+        }
+     
+        return {
+          unsubscribe() {
+            // Elimina del array del observador para que no sea notificado más
+            observers.splice(observers.indexOf(observer), 1);
+            // Si no hay más listeners, limpia el timeOut
+            if (observers.length === 0) {
+              clearTimeout(timeoutId);
+            }
+          }
+        };
+      };
+    }
+     
+    // Recorre un array de números, devolviendo un valor
+    // por segundo hasta que llega al final.
+    function doSequence(observer, arr, idx) {
+      return setTimeout(() => {
+        observer.next(arr[idx]);
+        if (idx === arr.length - 1) {
+          observer.complete();
+        } else {
+          doSequence(observer, arr, ++idx);
+        }
+      }, 1000);
+    }
+     
+    // Crea un nuevo observable que envía la secuencia anterior
+    const multicastSequence = new Observable(multicastSequenceSubscriber());
+     
+    // Subscribe inicia el reloj, y empiza a emitir después de un segundo
+    multicastSequence.subscribe({
+      next(num) { console.log('1a suscripción: ' + num); },
+      complete() { console.log('1a suscripción finalizada.'); }
+    });
+     
+    // Después de medio segundo, se suscribe otra vez (debería "perder" el primer valor).
+    setTimeout(() => {
+      multicastSequence.subscribe({
+        next(num) { console.log('2a suscripción: ' + num); },
+        complete() { console.log('2a suscripción finalizada.'); }
+      });
+    }, 1500);
+     
+    // Salida de la consola:
+    // (at 1 second): 1a suscripción: 1
+    // (at 2 seconds): 1a suscripción: 2
+    // (at 2 seconds): 2a suscripción: 2
+    // (at 3 seconds): 1a suscripción: 3
+    // (at 3 seconds): 1a suscripción finalizada
+    // (at 3 seconds): 2a suscripción: 3
+    // (at 3 seconds): 2a suscripción finalizada`
+
+Los observables multicasting necesitan más tiempo para prepararse, pero pueden ser útiles para ciertas aplicaciones.
+
+# Manejo de errores
+
+Como los observables producen valores asíncronos, un bloque try/catch no capturará los errores de manera correcta. En su lugar, el manejo de errores se especifica con una respuesta error en el observador. Producir un error también hace que el observable limpie las suscripciones y pare de producir valores, o bien se puede completar llamando a las respuestas complete o error.
