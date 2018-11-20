@@ -35,7 +35,7 @@ constructor(private http: Http) { }
 
  getPresupuesto(id$: string) {
 
-    const url = `${this.preURL}/${id$}.json`;
+    const url = ${this.preURL}/${id$}.json;
 
     return this.http.get(url)
 
