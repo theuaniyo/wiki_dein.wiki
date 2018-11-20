@@ -30,8 +30,6 @@ Los datos devueltos raramente vienen en el formato preciso para usar en la vista
 Aquí es donde aparece el método Pipe. Este método contiene una serie de operadores predefinidos que manipulan los estados observados.
 El operador más utilizado de este metodo es map, este operador recibe una función callBack que será invocada ante cada dato recibido. Esta función tienen que retornar un valor para sustituir al actual.
 
-`import { Observable } from 'rxjs';
-
-import { map } from 'rxjs/operators';`
+`import { Observable } from 'rxjs';`
 
 
