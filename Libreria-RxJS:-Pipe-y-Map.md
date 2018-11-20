@@ -34,8 +34,8 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
 
 `import { map } from 'rxjs/operators';`
 
- ´ getPresupuesto(id$: string) {
+ `getPresupuesto(id$: string) {
     const url = '${this.preURL}/${id$}.json';
     return this.http.get(url)
       .pipe(map(res => res.json()));
-  }´
+  }`
