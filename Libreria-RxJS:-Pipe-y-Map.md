@@ -11,3 +11,5 @@ Puede que tengamos un error a la hora de hacer peticiones, incluso no nos podemo
 Si nos aparece este error o nos muestra en la consola algo referido al observable tendremos que  utilizar el siguiente comando:
 
 `npm install --save rxjs-compat`
+
+Al instalar este paquete ya no tendremos más este problema ya que suele ocurrir bastante este error.
