@@ -2,6 +2,7 @@ La librería RxJS proporciona una implementación del tipo Observable. Esta bibl
 - Asignar valores a diferentes tipos.
 - Filtrando flijos.
 - Componer múltiples transmisiones.
+
 Cuando utilizamos el objeto observable y los importamos:
 
 `import {Observable} from ‘rxjs/Observable’;`
