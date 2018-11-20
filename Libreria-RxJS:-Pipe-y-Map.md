@@ -43,5 +43,6 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
             cars.map(this.getLinkFromCar)
         )
       );
+
   }`
 
