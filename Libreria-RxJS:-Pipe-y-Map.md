@@ -9,4 +9,5 @@ Cuando utilizamos el objeto observable y los importamos:
 
 Puede que tengamos un error a la hora de hacer peticiones, incluso no nos podemos dar cuenta ya que este error solo aparecerá en la consola. Este error indica que nos falta la librería rxjs-compact.
 Si nos aparece este error o nos muestra en la consola algo referido al observable tendremos que  utilizar el siguiente comando:
+
 `npm install --save rxjs-compat`
