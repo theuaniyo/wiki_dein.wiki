@@ -28,6 +28,9 @@ El resultado es:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/bBXQaV/Captura1.png" alt="Captura1" border="0"></a>
 
 
+***
+
+
 ### Envío del hijo al padre
 
 1. En hijo.component.ts escribo el decorador output, creamos un EventEmitter y declaramos una variable de tipo string
