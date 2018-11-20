@@ -5,18 +5,22 @@
 1. En **app.component.html** añadimos el selector del componente padre.
 
    `<app-padre></app-padre>`
+
 2. En **padre.componente.html** añadimos el selector del componente hijo y conectamos las variables.
 
 `<h2>Componente Padre</h2>`
 `<app-hijo [informacion]="myInfo"></app-hijo>`
 
 3. En **padre.component.ts** declaro la variable myinfo.
+
  `public myInfo:string="Información extra";`
 
 4. En **hijo.component.ts** declaro la variable informacion con el decorador input
+
   `@Input() informacion:string;`
 
 5. En **hijo.component.html** escribo la variable informacion
+
    `<p>{{informacion}}</p>`
 
 El resultado es:
