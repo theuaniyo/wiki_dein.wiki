@@ -21,3 +21,15 @@ Cuando usemos el modulo HttpModule, puede que genere algún fallo la librería m
 Y se usará de la siguiente manera:
 
 `.pipe(map(res=>res.json()));`
+
+En una llamada al servicio obtemos como resultado un Observable.
+
+`import { Injectable } from '@angular/core';
+import { Headers, Http, Response } from '@angular/http';
+import {map} from 'rxjs/operators';
+constructor(private http: Http) { }
+ getPresupuesto(id$: string) {
+    const url = `${this.preURL}/${id$}.json`;
+    return this.http.get(url)
+      .pipe(map(res => res.json()));
+  }`
