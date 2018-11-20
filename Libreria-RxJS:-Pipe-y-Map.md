@@ -34,7 +34,7 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
 
 `import { map } from 'rxjs/operators';`
 
-`public ngOnInit() {
+``public ngOnInit() {
     this.carLinks$ = 
       this.cars.getCars$()
       .pipe(
@@ -43,6 +43,5 @@ El operador más utilizado de este metodo es map, este operador recibe una funci
             cars.map(this.getLinkFromCar)
         )
       );
-
-  }`
+  }``
 
